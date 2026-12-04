@@ -1,0 +1,18 @@
+# working directories created by the scripts
+.repair_work/
+pipeline/out/
+pipeline/cache/
+pipeline/logs/
+pipeline/results_*.zip
+__pycache__/
+# LaTeX build files
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+
+# transfer archive
+cmput664_repo.zip

@@ -1,0 +1,11 @@
+step,repos
+Frame: public GitHub repos with >=1 .dfy at default-branch HEAD,1925
+Remove byte-identical copies (same git tree),1609
+Remove forks (Peril I),1103
+Remove self-described mirrors (Peril VI),1102
+Remove dataset/benchmark/LLM-study corpora (Peril IV),1040
+<= 2000 .dfy files,1032
+Clonable and frame commit still present (Perils of Git: rewritten history),1029
+>= 1 commit(s),1029
+Baseline >= 3.0.0 (last .dfy commit after 2021-02-03 or CI pin),856
+Baseline older than 4.11.0 (something to upgrade to),552

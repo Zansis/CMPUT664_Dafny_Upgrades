@@ -1,0 +1,134 @@
+repo,stratum,eligible,status,draw_order,files_total,files_sampled,files_baseline_verified,targets,new_cli,baseline,baseline_source,minutes,track,error
+by-tahaniaziz/dafny-sort,0,False,DONE,13,1.0,1.0,0.0,latest:4.11.0,True,4.10.0,date_inferred,0.0,B,
+LuisGPMa/T1-metform,0,False,DONE,11,1.0,1.0,0.0,mid:3.12.0;latest:4.11.0,False,3.2.0,date_inferred,0.1,B,
+mihaiemill/repoIS.StanescuMihai,0,True,DONE,16,3.0,3.0,3.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.1,B,
+VictorLuque-personal/Computer-Aided_Verification_Exercises,0,True,DONE,9,2.0,2.0,1.0,mid:4.10.0;latest:4.11.0,True,4.8.1,date_inferred,0.1,B,
+yusnof/lab2DafnyandProgramVerification,0,True,DONE,12,1.0,1.0,1.0,mid:4.10.0;latest:4.11.0,True,4.9.0,date_inferred,0.1,B,
+Andreeavonica/IS,0,True,DONE,15,3.0,3.0,3.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.1,B,
+aurazboev/CS536_Science_of_Programming,0,True,DONE,14,2.0,2.0,1.0,mid:4.9.0;latest:4.11.0,True,4.5.0,date_inferred,0.1,B,
+achitic1/MiniDafny,0,True,DONE,1,7.0,7.0,6.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.2,B,
+masecla22/DafnyProofs,0,True,DONE,6,3.0,3.0,2.0,mid:4.10.0;latest:4.11.0,True,4.9.0,date_inferred,0.2,B,
+minsungc/bbfny,0,True,DONE,3,3.0,3.0,1.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,0.2,B,
+Tripparsugo/software_analysis,0,True,DONE,8,1.0,1.0,1.0,mid:4.0.0;latest:4.11.0,False,3.5.0,date_inferred,0.2,B,
+aeftenie07/IS,0,False,DONE,21,1.0,1.0,0.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.0,B,
+SergioGM08/DIAL-22-23,0,True,DONE,4,3.0,3.0,1.0,mid:4.8.1;latest:4.11.0,True,4.3.0,date_inferred,0.2,B,
+andrii-liashk0/ProgramLogicLab,0,False,DONE,26,1.0,1.0,0.0,mid:4.8.1;latest:4.11.0,True,4.3.0,date_inferred,0.1,B,
+ViniciusPCMedeiros/Testes_dafne,0,True,DONE,24,9.0,9.0,5.0,latest:4.11.0,True,4.10.0,date_inferred,0.1,B,
+jeroenkoel/Research-Project-Dafny,0,True,DONE,7,3.0,3.0,3.0,latest:4.11.0,True,4.10.0,date_inferred,0.2,B,
+ncjhsn7/t1-metodos,0,False,DONE,25,1.0,1.0,0.0,mid:4.0.0;latest:4.11.0,False,3.6.0,date_inferred,0.1,B,
+omarjarkas1997/ThesisProjects,0,True,DONE,5,15.0,15.0,4.0,mid:4.0.0;latest:4.11.0,False,3.5.0,date_inferred,0.2,B,
+josedusol/modeling-concur-in-dafny,0,True,DONE,10,6.0,6.0,6.0,latest:4.11.0,True,4.10.0,date_inferred,0.2,B,
+54sb38/dafny-practise,0,True,DONE,18,1.0,1.0,1.0,mid:4.8.1;latest:4.11.0,True,4.4.0,date_inferred,0.2,B,
+Ohri-Eduard/InginerieSoftware,0,True,DONE,29,1.0,1.0,1.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.1,B,
+zaramihnea/blockchain_dafny,0,True,DONE,19,1.0,1.0,1.0,mid:4.10.0;latest:4.11.0,True,4.9.1,date_inferred,0.1,B,
+Zaiphyr/Dafny,1,False,BASELINE_UNRUNNABLE,3,,,,,,4.9.2,date_inferred,0.0,B,
+Ilie2/IS_repe,0,False,DONE,35,1.0,1.0,0.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.0,B,
+chanheec/verified-using-dafny,0,True,DONE,28,1.0,1.0,1.0,mid:3.12.0;latest:4.11.0,False,3.1.0,date_inferred,0.1,B,
+SEhumantics/dafny4verifiedtoycompilers,0,True,DONE,27,9.0,9.0,5.0,mid:4.10.0;latest:4.11.0,True,4.9.0,date_inferred,0.1,B,
+Velnbur/dafny-payment-terminal,0,True,DONE,30,1.0,1.0,1.0,latest:4.11.0,True,4.10.0,date_inferred,0.1,B,
+DennisD1122/dafny-experiments,0,,CHECKOUT_FAILED,22,,,,,,4.9.0,date_inferred,0.2,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+lehandesilva/dafny,0,True,DONE,20,1.0,1.0,1.0,mid:4.8.1;latest:4.11.0,True,4.4.0,date_inferred,0.2,B,
+dafny-lang/dafny-reportgenerator,1,False,DONE,6,8.0,8.0,0.0,mid:4.2.0;latest:4.11.0,False,3.7.3,date_inferred,0.1,B,
+isubasinghe/dafny,0,True,DONE,32,4.0,4.0,4.0,mid:3.11.0;latest:4.11.0,False,3.0.0,date_inferred,0.2,B,
+langacristian/Formal-Methods-Project,0,True,DONE,33,3.0,3.0,3.0,mid:3.13.0;latest:4.11.0,False,3.3.0,date_inferred,0.2,B,
+SergeyMykytchyn/ATM-specification,0,True,DONE,34,1.0,1.0,1.0,mid:4.7.0;latest:4.11.0,True,4.0.0,date_inferred,0.2,B,
+idarshan181/ENGI9839-SVV,0,True,DONE,36,3.0,3.0,3.0,mid:4.9.1;latest:4.11.0,True,4.7.0,date_inferred,0.2,B,
+Aman-Dwivedi/Verified-OS-Scheduler,0,True,DONE,31,1.0,1.0,1.0,latest:4.11.0,True,4.10.0,date_inferred,0.3,B,
+vectorpikachu/Transpiler-from-C-to-Dafny,1,True,DONE,7,11.0,11.0,2.0,latest:4.11.0,True,4.10.0,date_inferred,0.2,B,
+Anda-Moraru/Sortare_topologica,1,True,DONE,1,1.0,1.0,1.0,mid:4.10.0;latest:4.11.0,True,4.9.1,date_inferred,0.3,B,
+Nathan-Fenner/busy-beaver-dafny-regex-verifier,0,False,DONE,23,1.0,1.0,0.0,mid:4.7.0;latest:4.11.0,True,4.0.0,date_inferred,0.5,B,
+pedroojanuu/mfs-tp2,1,True,DONE,5,4.0,4.0,4.0,latest:4.11.0,True,4.10.0,date_inferred,0.5,B,
+jiamuw/eecs498-f24,1,True,DONE,11,38.0,30.0,3.0,mid:4.9.1;latest:4.11.0,True,4.8.0,date_inferred,0.4,B,
+billwonggg/dafny-exercise,0,True,DONE,2,17.0,17.0,16.0,mid:4.4.0;latest:4.11.0,True,3.9.1,date_inferred,0.8,B,
+IonitaCatalin/formal-methods-in-software-engineering,1,True,DONE,10,6.0,6.0,4.0,mid:3.13.0;latest:4.11.0,False,3.3.0,date_inferred,0.5,B,
+RustanLeino/compiler-tutorial,1,True,DONE,13,20.0,20.0,2.0,latest:4.11.0,True,4.10.0,date_inferred,0.5,B,
+Nangos/verified-algorithms,1,True,DONE,9,9.0,9.0,3.0,mid:4.8.1;latest:4.11.0,True,4.3.0,date_inferred,0.6,B,
+Beneficial-AI-Foundation/dafny-autopilot,1,True,DONE,16,22.0,22.0,3.0,mid:4.9.1;latest:4.11.0,True,4.8.0,date_inferred,0.4,B,
+dakotawong/HATRA-2022-Paper,0,True,DONE,17,7.0,7.0,5.0,mid:4.3.0;latest:4.11.0,False,3.8.1,date_inferred,1.1,B,
+sripadt/Formal_Verification_With_Dafny,0,True,DONE,38,2.0,2.0,2.0,mid:4.0.0;latest:4.11.0,False,3.6.0,date_inferred,0.5,B,
+Software-Engineering-College/FM-set-of-integers-dafny,1,True,DONE,4,24.0,24.0,22.0,mid:4.4.0;latest:4.11.0,True,3.9.0,date_inferred,0.9,B,
+seanpm2001/Learn-Dafny,1,False,DONE,24,8.0,8.0,0.0,mid:4.3.0;latest:4.11.0,False,3.8.1,date_inferred,0.1,B,
+cwatson1998/cis-6730-hw,1,True,DONE,20,2.0,2.0,1.0,mid:4.5.0;latest:4.11.0,True,3.10.0,date_inferred,0.4,B,
+Tab1sh/Dafny-verification,1,True,DONE,21,4.0,4.0,2.0,latest:4.11.0,True,4.10.0,date_inferred,0.4,B,
+sheenaagrawal/Dafny,1,True,DONE,17,10.0,10.0,9.0,mid:4.2.0;latest:4.11.0,False,3.7.3,date_inferred,0.5,B,
+Costinteo/dafny-workout,1,True,DONE,23,8.0,8.0,6.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,0.3,B,
+Ex-rael/Dafny,1,True,DONE,15,31.0,30.0,19.0,mid:4.9.1;latest:4.11.0,True,4.7.0,date_inferred,0.8,B,
+FaizAther/Correctness,1,True,DONE,8,18.0,18.0,11.0,mid:3.12.0;latest:4.11.0,False,3.2.0,date_inferred,0.9,B,
+shenweihai1/veribetrkv-linear,1,True,DONE,19,232.0,30.0,5.0,mid:3.13.0;latest:4.11.0,False,3.3.0,date_inferred,0.5,B,
+Catalin-Pavel-04/IS_lab11,1,True,DONE,28,3.0,3.0,3.0,latest:4.11.0,True,4.10.0,date_inferred,0.1,B,
+benreynwar/dafny_experiments,0,True,DONE,37,1.0,1.0,1.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,1.1,B,
+LucasMCunha/Metodos_Formais_Trab1,1,True,DONE,29,8.0,8.0,4.0,mid:4.8.1;latest:4.11.0,True,4.3.0,date_inferred,0.2,B,
+benreynwar/SiLemma,1,True,DONE,22,40.0,30.0,2.0,mid:4.9.1;latest:4.11.0,True,4.7.0,ci_pin,0.6,B,
+ArthurSudbrackIbarra/Trab1-Metodos-Formais,1,True,DONE,26,1.0,1.0,1.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,0.5,B,
+arsalan0c/dafny-of-python,1,True,DONE,27,2.0,2.0,1.0,mid:3.12.0;latest:4.11.0,False,3.1.0,date_inferred,0.5,B,
+LoafPhilosopher/pilot_cases,1,True,DONE,18,58.0,30.0,5.0,mid:4.8.1;latest:4.11.0,True,4.3.0,ci_pin,1.0,B,
+SantiagoFirpoEdu/set-dafny,1,True,DONE,25,1.0,1.0,1.0,mid:4.10.0;latest:4.11.0,True,4.9.0,date_inferred,0.7,B,
+ChloeL19/DafnyGithubScrape,1,True,DONE,31,1098.0,30.0,30.0,mid:4.8.1;latest:4.11.0,True,4.4.0,date_inferred,0.7,B,
+ayush268/Invoker,2,True,DONE,4,18.0,18.0,12.0,mid:4.10.0;latest:4.11.0,True,4.8.1,date_inferred,0.7,B,
+VicentF/CVS-Projto1,2,True,DONE,3,7.0,7.0,4.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,0.7,B,
+MRita443/MFS-DafnyProject,1,True,DONE,30,4.0,4.0,4.0,latest:4.11.0,True,4.10.0,date_inferred,0.9,B,
+rnribeiro/FMCS_Dafny_FEUP,1,True,DONE,32,7.0,7.0,5.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.9,B,
+secure-foundations/veri-titan,2,False,DONE,5,87.0,30.0,0.0,mid:4.8.0;latest:4.11.0,True,4.2.0,date_inferred,0.7,B,
+ZhangZihao270/CausalMeshVerify,2,True,DONE,7,271.0,30.0,3.0,latest:4.11.0,True,4.10.0,date_inferred,0.6,B,
+Beneficial-AI-Foundation/dafny-bignums,2,True,DONE,8,13.0,13.0,13.0,latest:4.11.0,True,4.10.0,date_inferred,0.6,B,
+Matilda-Fogato-TUe/2025-2ITB0-Provable-Programming,2,True,DONE,9,55.0,30.0,15.0,latest:4.11.0,True,4.10.0,date_inferred,0.6,B,
+franck44/evm-dis,2,,CHECKOUT_FAILED,13,,,,,,4.9.0,date_inferred,0.3,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+paraverifierdafny/paraverif_dafny,2,,CHECKOUT_FAILED,19,,,,,,3.0.0,date_inferred,0.0,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+trabajoJorge/Formal-methods-of-software-development,1,True,DONE,12,21.0,21.0,14.0,mid:3.13.0;latest:4.11.0,False,3.3.0,date_inferred,2.0,B,
+joho2014/dafny,2,,CHECKOUT_FAILED,18,,,,,,3.5.0,date_inferred,0.2,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+keyboardDrummer/not-a-dafny-fork,2,,CHECKOUT_FAILED,21,,,,,,4.2.0,date_inferred,0.2,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+matiashrnndz/programming-logic-with-dafny,2,True,DONE,2,13.0,13.0,10.0,mid:3.12.0;latest:4.11.0,False,3.2.0,date_inferred,1.3,B,
+iordacheviorel/cnf-dafny,1,True,DONE,33,8.0,8.0,8.0,mid:3.12.0;latest:4.11.0,False,3.1.0,date_inferred,1.4,B,
+Consensys-Incorporated/evm-dafny,2,,CHECKOUT_FAILED,25,,,,,,4.8.1,ci_pin,0.0,B,"ened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+priyasiddharth/seaurchin,2,True,DONE,16,9.0,9.0,1.0,mid:3.11.0;latest:4.11.0,False,3.0.0,date_inferred,0.4,B,
+dafny-lang/Dafny-VMC,2,True,DONE,15,28.0,28.0,4.0,mid:4.8.1;latest:4.11.0,True,4.4.0,ci_pin,0.5,B,
+dafny-lang/libraries,2,True,DONE,28,109.0,30.0,26.0,mid:4.8.0;latest:4.11.0,True,4.1.0,ci_pin,0.0,B,
+SSKapila/SKFactory,2,True,DONE,23,2.0,2.0,2.0,mid:4.10.0;latest:4.11.0,True,4.9.1,ci_pin,0.3,B,
+MarkelBarrena/Automatic-theorem-resolution,1,True,DONE,14,11.0,11.0,5.0,latest:4.11.0,True,4.10.0,date_inferred,2.5,B,
+YiLai-qed/DafFuzz,2,False,DONE,30,1522.0,30.0,0.0,mid:4.8.0;latest:4.11.0,True,4.1.0,date_inferred,0.1,B,
+ericmercer/dafny-java-test-generation,2,True,DONE,17,6.0,6.0,5.0,mid:4.0.0;latest:4.11.0,False,3.5.0,date_inferred,0.7,B,
+dafny-proj/dafny_verifier_fuzz,2,True,DONE,27,6.0,6.0,5.0,mid:4.7.0;latest:4.11.0,True,4.0.0,date_inferred,0.4,B,
+dalisyron/Ivy,2,True,DONE,29,2.0,2.0,2.0,mid:4.10.0;latest:4.11.0,True,4.9.0,date_inferred,0.6,B,
+smithy-lang/smithy-dafny,2,False,DONE,32,216.0,30.0,0.0,mid:4.10.0;latest:4.11.0,True,4.8.1,ci_pin,0.4,B,
+ChuyueSun/Clover,2,True,DONE,26,1879.0,30.0,22.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,1.0,B,
+JetBrains-Research/HumanEval-Dafny,2,True,DONE,33,251.0,30.0,16.0,latest:4.11.0,True,4.10.0,date_inferred,0.8,B,
+hath995/dafny-aoc-2024,2,True,DONE,14,33.0,30.0,25.0,mid:4.10.0;latest:4.11.0,True,4.9.1,date_inferred,1.6,B,
+dafny-lang/compiler-bootstrap,2,True,DONE,31,36.0,30.0,3.0,mid:4.4.0;latest:4.11.0,True,3.9.1,date_inferred,0.9,B,
+tatayu/CS5232_Project,2,True,DONE,11,3.0,3.0,2.0,mid:4.7.0;latest:4.11.0,True,4.0.0,date_inferred,2.0,B,
+SalmaElKasouari/TFG,2,True,DONE,12,21.0,21.0,19.0,latest:4.11.0,True,4.10.0,date_inferred,2.0,B,
+harry-sunhao/AVLtree,2,True,DONE,35,4.0,4.0,2.0,mid:4.4.0;latest:4.11.0,True,3.9.1,date_inferred,0.8,B,
+dafny-lang/libraries-without-variance,2,True,DONE,20,33.0,30.0,29.0,mid:3.13.1;latest:4.11.0,False,3.4.2,ci_pin,1.9,B,
+GLaDOS-Michigan/verification-class,2,True,DONE,36,131.0,30.0,5.0,latest:4.11.0,True,4.10.0,date_inferred,1.0,B,
+boogie-org/BoogieV,2,True,DONE,22,27.0,27.0,2.0,mid:4.4.0;latest:4.11.0,True,3.9.1,date_inferred,2.1,B,
+byu-dafny/test-generation-examples,2,True,DONE,34,46.0,30.0,19.0,mid:4.0.0;latest:4.11.0,False,3.5.0,date_inferred,1.5,B,
+Necried/RoaringBitmapsDafny,1,True,DONE,2,14.0,14.0,9.0,mid:4.10.0;latest:4.11.0,True,4.8.1,date_inferred,4.4,B,
+jsonch/dafny-lucid,2,True,DONE,37,18.0,18.0,13.0,mid:4.9.0;latest:4.11.0,True,4.6.0,date_inferred,0.9,B,
+marbirg/trust_and_verify_upgradable_trusted_functions,2,True,DONE,38,787.0,30.0,30.0,mid:4.9.0;latest:4.11.0,True,4.6.0,ci_pin,0.9,B,
+DavidSG/TFG,2,True,DONE,6,38.0,30.0,26.0,latest:4.11.0,True,4.10.0,date_inferred,3.9,B,
+HristoStaykov/sbft-formal-verification-model,2,True,DONE,10,9.0,9.0,8.0,mid:3.13.1;latest:4.11.0,False,3.4.1,date_inferred,4.7,B,
+jorge-jbs/TFM,2,True,DONE,1,81.0,30.0,25.0,mid:4.3.0;latest:4.11.0,False,3.8.1,date_inferred,6.9,B,
+Consensys-inc-archive/deposit-sc-dafny,2,True,DONE,24,19.0,19.0,17.0,mid:3.12.0;latest:4.11.0,False,3.2.0,date_inferred,8.6,B,

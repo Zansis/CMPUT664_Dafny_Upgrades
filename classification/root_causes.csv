@@ -1,0 +1,37 @@
+repo_family,ziqi_root_cause,rows,family,documented,first_bad,evidence
+ChloeL19/DafnyGithubScrape,Proof reasoning - assign-such-that existence,1,Proof reasoning,No,4.11.0,M
+HristoStaykov/sbft-formal-verification-model,Proof reasoning - function-call precondition,1,Proof reasoning,No,4.10.0,H
+HristoStaykov/sbft-formal-verification-model,Verification resource limit - timeout; mechanism unresolved,1,Verification resource limit,No,3.13.0,U
+Necried/RoaringBitmapsDafny,Proof reasoning - bit-vector conversion bounds,1,Proof reasoning,No,4.10.0,M
+Necried/RoaringBitmapsDafny,Proof reasoning - container union calculation,1,Proof reasoning,No,4.9.1,H
+Necried/RoaringBitmapsDafny,Proof reasoning - subset-type bounds,1,Proof reasoning,No,4.10.0,R
+Necried/RoaringBitmapsDafny,Proof reasoning - subset-type witness,2,Proof reasoning,No,4.10.0,HM
+Necried/RoaringBitmapsDafny,Verification resource limit - timeout; mechanism unresolved,2,Verification resource limit,No,4.9.1,U
+benreynwar/dafny_experiments,Verification resource limit - timeout; mechanism unresolved,2,Verification resource limit,No,4.10.0,U
+billwonggg/dafny-exercise,Language rule - definite assignment,6,Language rule,Yes,3.10.0,M
+boogie-org/BoogieV,Language rule - non-heap type characteristic (!new),1,Language rule,No,4.2.0,M
+boogie-org/BoogieV,Unknown - diagnostic provenance mismatch,1,Unknown,No,4.2.0,U
+byu-dafny/test-generation-examples,Language rule - qualified-name resolution,2,Language rule,No,3.9.0,M
+dafny-lang/compiler-bootstrap,Language rule - allocation-dependent comprehension (!new),6,Language rule,Yes,3.13.0,M
+dafny-lang/libraries,Language rule - allocation-dependent comprehension (!new),24,Language rule,Yes,3.13.0,M
+dafny-lang/libraries,Proof reasoning - arithmetic lemma application,1,Proof reasoning,No,4.10.0,R
+dafny-lang/libraries,Proof reasoning - division induction precondition,1,Proof reasoning,No,4.4.0,H
+dafny-lang/libraries,Proof reasoning - exponentiation induction precondition,3,Proof reasoning,No,4.0.0,H
+dafny-lang/libraries,Proof reasoning - higher-order reads precondition,4,Proof reasoning,No,4.4.0,M
+dafny-lang/libraries,Proof reasoning - intermediate exponentiation,2,Proof reasoning,No,4.11.0,HR
+dafny-lang/libraries,Proof reasoning - modular arithmetic inequality,2,Proof reasoning,No,4.5.0,H
+dafny-lang/libraries,Proof reasoning - quantified induction step,1,Proof reasoning,No,4.4.0,H
+dafny-lang/libraries,Proof reasoning - sequence encoding calculation,1,Proof reasoning,No,4.10.0,H
+dafny-lang/libraries,Unknown - missing diagnostic,1,Unknown,No,4.4.0,U
+dafny-lang/libraries,Unknown - postcondition mechanism unresolved,5,Unknown,No,4.4.0,U
+dafny-lang/libraries,Verification resource limit - timeout; mechanism unresolved,2,Verification resource limit,No,4.5.0,U
+hath995/dafny-aoc-2024,Library API - removed SetToSeq,2,Library API,Yes,4.11.0,MV
+jorge-jbs/TFM,Internal tool error - undeclared translated procedure,1,Internal tool error,No,3.11.0,M
+jorge-jbs/TFM,Language rule - non-heap type characteristic (!new),1,Language rule,No,4.5.0,V
+jorge-jbs/TFM,Proof reasoning - model-relation precondition,1,Proof reasoning,No,4.0.0,H
+jorge-jbs/TFM,Proof reasoning - quantified loop invariant,1,Proof reasoning,No,4.0.0,H
+jorge-jbs/TFM,Proof reasoning - reads-frame obligation,1,Proof reasoning,No,4.10.0,M
+jorge-jbs/TFM,Unknown - missing diagnostic,1,Unknown,No,4.0.0,U
+jorge-jbs/TFM,Unknown - postcondition mechanism unresolved,2,Unknown,No,3.11.0,U
+jsonch/dafny-lucid,Unknown - assertion mechanism unresolved,1,Unknown,No,4.10.0,U
+masecla22/DafnyProofs,Unknown - postcondition mechanism unresolved,2,Unknown,No,4.9.1,U

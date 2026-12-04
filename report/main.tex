@@ -1,0 +1,155 @@
+% CMPUT 664 final project report.
+% At most four pages of content; references and the division of labor note
+% are excluded.
+% Keep the class options, font sizes, margins, and spacing unchanged.
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+% Retain PACMPL's single-column layout without ACM publication metadata.
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\citestyle{acmauthoryear}
+
+\usepackage{booktabs}
+\usepackage{listings}
+\lstdefinelanguage{dafny}{morekeywords={lemma,ensures,requires,assert,by,var,function,nat,reveal,calc},sensitive=true,morecomment=[l]{//}}
+\lstset{language=dafny,basicstyle=\ttfamily\footnotesize,keywordstyle=\bfseries,columns=fullflexible,
+  frame=none,xleftmargin=1.5em,numbers=none,aboveskip=3pt,belowskip=3pt}
+
+\title{Do Dafny Upgrades Break Existing Proofs?}
+\subtitle{CMPUT 664: Final Project Report}
+
+\author{Ziqi Meng}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\author{Sean Meyers}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\author{Muhammad Shafay Tanveer Hassan}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\renewcommand{\shortauthors}{Meng, Meyers, and Hassan}
+\authorsaddresses{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+A verified Dafny program~\citep{leino2010} carries a maintenance obligation: the next verifier release must still discharge its proof obligations. A failed check can block an upgrade even when the program and its specification have stayed fixed, because Dafny's encoding, library, language rules and the Z3 solver~\citep{demoura2008} underneath all change between releases. This cost has rarely been measured on real repositories.
+
+We ask three questions. \textbf{RQ1:} How often does a previously verifying file stop checking under a newer release? \textbf{RQ2:} Which source-level rules or proof obligations are implicated, and do the release notes warn about them? \textbf{RQ3:} What edits restore verification in selected cases? We verify a stratified sample of 89 GitHub repositories at a frozen commit under their original Dafny release and newer ones, classify every confirmed break by hand, and run three paired repair experiments. The unit of inference is a potential upgrade of a frozen snapshot; the study does not observe maintainers attempting upgrades.
+
+We find that about one in nine in-scope repositories (11.6\%) has a confirmed break when upgraded to Dafny 4.11.0, with large repositories breaking about three times as often; that the 88 breaks reduce to 36 independent causes, where most rule and library changes are documented but no proof or timeout failure is; and that each repaired proof needed 10 to 24 added lines of annotation.
+
+\section{Technical Approach}
+\subsection{Sampling repositories}
+Mining GitHub inherits the perils described by \citet{kalliamvakou2014} and \citet{bird2009}: forks, copies, mirrors, datasets of other people's code, and rewritten history. Our frame is the 1,925 public repositories with a \texttt{.dfy} file on 14 November 2026. Removing identical trees, forks, mirrors and dataset or LLM corpora, and repositories whose frame commit had vanished, left 1,029. Each repository receives a \emph{baseline}: the Dafny version pinned in its CI configuration if one exists (31 repositories), and otherwise the release that was current at its last \texttt{.dfy} commit. Keeping baselines from 3.0.0 up to, but not including, 4.11.0 leaves \textbf{552 in-scope repositories}.
+
+A simple random sample would be almost entirely one-file student projects, so we built a size score (first principal component of log files, log commits and log deduplicated authors) and cut it into three strata with the cumulative $\sqrt{f}$ rule of \citet{dalenius1959}: small (264 repositories), medium (212) and large (76). Within each stratum we drew repositories in a fixed random order (seed 664) and kept the first 30 that were \emph{eligible}, meaning that at least one file verified on their own baseline; this took 38, 33 and 38 draws. We verified up to 30 random files per repository; population estimates weight strata by size.
+
+\subsection{Detecting and confirming breaks}
+Each file was verified at the baseline, a mid-range release and the latest release, 4.11.0, with a 30\,s limit per verification condition. A file that verifies at the baseline and fails later is a candidate; it is a \emph{confirmed break} only if it fails under three random seeds at twice the time limit while the baseline passes under all three. Seed-dependent candidates are reported as \emph{flaky}, and files that fail only on Dafny 4 syntax changes but verify with the documented compatibility flags are \emph{migration-only}, not breaks.
+
+Each break was bisected over intermediate releases to its \emph{first failing release}. Dafny 4.0 to 4.11 all ship Z3 4.12.1, so 4.x-to-4.x breaks are Dafny-side; for 3.x-to-4.x breaks we reran with the old Z3 (4.8.5) to separate solver from Dafny changes. Our pipeline (about 2,000 lines of Python) made 3,540 verifier runs on 32 cores of the Nibi cluster in 2 hours 16 minutes and logs every run, so all tables can be rebuilt offline.
+
+\subsection{Classifying causes and checking documentation}
+Following the separation of symptoms, causes and repairs in the Isabelle compatibility study of \citet{isabelle}, we classify each break at the Dafny source level: the language rule, library interface or proof obligation that the unchanged source no longer satisfies. The codebook has six families and 28 labels, each with an evidence code (V: a release change matches; R: a repair supports it; M: the diagnostic names the rule or obligation; H: partial support; U: unresolved). We keep \emph{unknown} when the diagnostic is not enough and claim no internal Dafny or Z3 cause without evidence. Repositories that share code are merged into one family, and an \emph{independent cause} is one label within one family. Separately, each break was checked against the release notes and migration guide of its first failing release and marked documented or not; a loosely related phrase in the notes does not count.
+
+\subsection{Repairs}
+For three proof breaks we restored verification by hand, adding only proof annotations and lemma calls, with contracts and executable code fixed and no \texttt{assume}.
+
+\section{Evaluation}
+\subsection{RQ1: How often do upgrades break proofs?}
+Table~\ref{tab:rates} shows the results for the upgrade to 4.11.0. Weighted by stratum size, \textbf{11.6\%} of in-scope repositories have at least one confirmed break (8.6\% for the mid-range target). Large repositories break most often: 9 of 29 (31\%) against 3 of 30 small and 2 of 30 medium repositories (chi-square $p=0.021$). The per-repository share of broken files also differs (Kruskal--Wallis $p=0.025$); Dunn's test with Holm correction separates medium from large ($p=0.032$, Cliff's $\delta=-0.25$) but not small from large ($p=0.069$). As a case study, \texttt{dafny-lang/libraries} itself loses 11 of its 97 verifying files (11.3\%) at 4.11.0, while its CI still pins 4.0 and 4.1, so these breaks are invisible to its maintainers.
+
+\begin{table}[t]
+\caption{Upgrade to Dafny 4.11.0 by stratum. Rates are Wilson 95\% intervals for repositories and cluster-bootstrap intervals for files.}
+\label{tab:rates}
+\footnotesize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Stratum & Repos & Broken & Repo rate & Files & File rate & Syntax & Migr.-only \\
+\midrule
+Small  & 30 & 3 & 10\% (3--26)  & 85  & 5.9\% (0--11.3) & 0  & 3  \\
+Medium & 30 & 2 & 7\% (2--21)   & 189 & 2.6\% (0--7.8)  & 0  & 24 \\
+Large  & 29 & 9 & 31\% (17--49) & 339 & 9.7\% (2.6--19.8) & 20 & 62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{libraries-without-variance}, essentially a copy of \texttt{dafny-lang/libraries}, contributes 17 of the 33 large-stratum file breaks. Without it the large file rate falls to 5.2\%, but repository-level results barely move (8 of 28; weighted 11.3\%; $p=0.042$), so we lead with repository rates and independent causes.
+
+\subsection{RQ2: What breaks, and is it documented?}
+The 88 confirmed breaks (57 files in 15 repositories, at either target) reduce to 36 independent causes in 13 repository families (Table~\ref{tab:causes}).
+
+\begin{table}[t]
+\caption{Independent causes by codebook family and documentation status; breaks in parentheses.}
+\label{tab:causes}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Family & Documented & Undocumented & Total \\
+\midrule
+Language rule & 3 (36) & 3 (4) & 6 (40) \\
+Library API & 1 (2) & 0 & 1 (2) \\
+Proof reasoning & 0 & 17 (25) & 17 (25) \\
+Verification resource limit (timeout) & 0 & 4 (7) & 4 (7) \\
+Internal tool error & 0 & 1 (1) & 1 (1) \\
+Unknown & 0 & 7 (13) & 7 (13) \\
+\midrule
+Total & 4 (38) & 32 (50) & 36 (88) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rule and library changes are loud and documented.} Rule and API breaks are almost half of all breaks (42 of 88) but only 7 causes, and 38 of the 42 are documented at least indirectly. The largest is the 3.13.0 restriction on set comprehensions in functions whose type parameter may contain references (the \texttt{T(!new)} rule): one comprehension in \texttt{Seq.dfy} stops resolving and takes every file that includes it down, giving 30 rows in \texttt{libraries-without-variance} and \texttt{compiler-bootstrap}. Stricter definite assignment (3.10.0) and the removal of \texttt{SetToSeq} (4.11.0, PR~\#6137) are also documented. Three rule causes are not: qualified-name resolution (3.9.0) and a type-characteristic check that broke \texttt{BoogieV} (4.2.0) and \texttt{TFM} (4.5.0). Even undocumented, the error message names the rule, so these are cheap to diagnose.
+
+\paragraph{Proof failures are quiet and undocumented.} \emph{None} of the other 29 causes (proof, timeout, internal error, unknown) is documented; at most a note mentions a loosely related change. They concentrate in the arithmetic and sequence lemmas of \texttt{dafny-lang/libraries} and in \texttt{RoaringBitmapsDafny}: lemma preconditions about \texttt{Pow} and division, higher-order reads preconditions, subset-type bounds and witnesses, and calculation steps. For 13 rows the diagnostic identifies no mechanism, and they stay unknown.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_first_bad.pdf}
+\caption{Independent causes by first failing release (bisected).}
+\label{fig:firstbad}
+\end{figure}
+
+\paragraph{Releases and the solver.} Causes cluster in 4.10.0 (9), 4.4.0 (5) and 4.0.0 (4) (Figure~\ref{fig:firstbad}). Since 4.0, 26 of 29 causes are proof, timeout or unexplained failures. Only 4 of 88 breaks, from two repositories, disappear with the old Z3; all others persist under it or occur between 4.x releases with the same Z3. Upgrade breaks are mostly caused by Dafny itself, not by solver upgrades.
+
+\subsection{RQ3: What do repairs cost?}
+All three repairs verify on the baseline, 4.10.0 and 4.11.0, which the artifact re-checks automatically. In \texttt{ModInternals.dfy} (libraries), four failing assertions about remainders were kept and given explicit distributivity lemma calls (24 lines added, 4 changed). In \texttt{Utils.dfy} (\texttt{RoaringBitmapsDafny}), splitting a tuple localized the failure to a quotient not fitting \texttt{nat16}; asserting $2^{16}$ and $2^{32}$ fixed it (10 added, 2 changed). This repair also added a proved positivity postcondition to the helper \texttt{Exp}, which strictly breaks our ``contracts fixed'' rule. In \texttt{Power2.dfy}, \texttt{Lemma2To64} fails from 4.11.0 on; intermediate powers restored it (11 lines added):
+
+\begin{lstlisting}
+assert Pow(2, 32) == 0x100000000 by { LemmaPowAdds(2, 16, 16); }
+assert Pow2(64) == 0x10000000000000000 by {
+  LemmaPowAdds(2, 32, 32);
+}
+\end{lstlisting}
+
+\citet{cebeci2025} traced an unstable IronFleet proof of $2^{64}$ to a quantifier-instantiation threshold too small to unfold the power function. We reran the \emph{unmodified} lemma on 4.11.0 passing the threshold to Z3 explicitly: it verifies with \texttt{smt.qi.eager\_threshold} at 100 or higher, fails at 10 or 50, and fails under all three seeds without the option. This points to an undocumented change in the effective instantiation budget in 4.11.0; we have not yet located it in the Dafny source.
+
+\subsection{Threats to validity and lessons}
+\emph{Construct.} A break is a failure at a frozen commit, and 521 of 552 baselines are inferred from commit dates (CI-pinned repositories broke more often, 2 of 6, too few to conclude anything). \emph{Internal.} Timeouts remain hardware-sensitive; cascades and copied code inflate row counts, hence independent causes. Codebook and documentation labels each come from one rater, the latter with LLM-assisted search that is still being checked; double-labelling is future work. \emph{External.} GitHub Dafny code is dominated by small projects, and one dataset scrape (\texttt{ChloeL19/DafnyGithubScrape}) passed our filters.
+
+The main lesson is that the expensive breaks are the quiet ones: rule changes name the rule and are documented, while proof breaks surface as an unproved postcondition or timeout with no release note and need a human to find the missing fact. Methodologically, deduplication and seed confirmation changed our counts more than any statistical choice.
+
+\section{Related Work}
+\citet{isabelle} studied proof compatibility across Isabelle releases using the curated Archive of Formal Proofs, separating symptoms, causes and repair strategies. We adapt that separation to Dafny, but drawing from GitHub required extra screening for forks, copies and datasets~\citep{kalliamvakou2014,bird2009}, a baseline inferred per repository, and seed confirmation, since an SMT-based verifier can fail for reasons an interactive prover cannot.
+
+Mariposa~\citep{mariposa} measures SMT instability through semantically irrelevant query mutations and found that Z3 upgrades often reduce stability. We study real Dafny releases on real code, where encoding, rules and library change together; our seed confirmation borrows Mariposa's idea to filter instability out. \citet{cebeci2025} argue that instability usually stems from fixable engineering problems; our \texttt{Power2.dfy} case, restored by intermediate powers or by one solver threshold, is consistent with that view. DafnyBench~\citep{dafnybench} and MutDafny~\citep{mutdafny} use Dafny to evaluate LLM proof writing and specification strength, not what happens to existing proofs when the toolchain moves.
+
+% All report content above this point must fit within four pages, including
+% the title, figures, tables, and any appendices. References and the division
+% of labor note below are excluded.
+% Keep this page break so it is easy to check the content-page count.
+\clearpage
+\section*{Division of Labor}
+\textbf{Muhammad Shafay Tanveer Hassan} designed the sampling and verification pipeline (frame filtering, baseline inference, stratification, confirmation, bisection and Z3 attribution), ran the study on the Nibi cluster, did the statistical analysis, assembled the software artifact and drafted the report. \textbf{Ziqi Meng} designed the root-cause codebook, classified all 88 breaks with evidence codes, carried out the three repairs, and wrote the related-work comparison with the Isabelle and SMT-instability studies. \textbf{Sean Meyers} checked every break against the Dafny release notes and migration guide and recorded the documentation status and references. All three members wrote the proposal, chose the research questions and reviewed the report.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

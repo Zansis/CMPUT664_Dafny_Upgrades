@@ -1,0 +1,13 @@
+{
+  "frame_csv": "data/confirmed_repositories.csv",
+  "frame_date": "2026-11-14",
+  "seed": 664,
+  "L": 3,
+  "n_per_stratum": 30,
+  "max_files_per_repo": 30,
+  "time_limit": 30,
+  "wall_timeout": 600,
+  "targets": "mid,latest",
+  "latest": "4.11.0",
+  "repo_overrides": {"dafny-lang/libraries": {"time_limit": 60}}
+}

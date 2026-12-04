@@ -1,0 +1,19 @@
+peril,statement,how this study handles it
+GitHub I,A repository is not necessarily a project,Forks and byte-identical trees removed; a project is analysed once at its frame commit.
+GitHub II,Most projects have low activity,"Activity (commits, authors) is a stratification variable, not a filter, so low-activity repos form their own stratum."
+GitHub III,Most projects are inactive,Inactivity is expected here (old proofs are the population at risk); the baseline comes from each repo's own last .dfy commit date.
+GitHub IV,Many repositories are not software development,Dataset/benchmark/LLM corpora removed by rule; sampled repos hand-labelled from README (repo_type); student/course work flagged.
+GitHub V,Most projects are personal,Kept on purpose and analysed as a separate stratum (small/medium/large as three studies).
+GitHub VI,Many projects do not use GitHub exclusively / mirrors,Self-described mirrors removed; only the code snapshot is needed.
+GitHub VII-IX,Pull request perils,Not applicable: no pull-request data is used.
+GitHub X,Not all activity is from registered users,"Authors counted from git metadata with name/email unification and bot removal, not GitHub accounts."
+GitHub XI,Only public activity is visible,Frame is public repos only; private industrial Dafny use is out of scope (limitation).
+GitHub XII,The API does not expose all data,No API used for metrics: everything comes from git clones; vanished or private repos are in the attrition table.
+GitHub XIII,GitHub is continuously evolving,Frame date recorded; each repo pinned to its frame commit SHA; frozen sample with SHA-256.
+Git 4,Rebasing rewrites history,"If the frame SHA no longer exists (force-push), the repo is excluded and counted."
+Git 3/5,No mainline / unknown branch of origin,Only the default branch at the frame commit is analysed; no history replay.
+Sampling,Top-N is not a sample,"Seeded stratified random sample, Dalenius-Hodges boundaries, design weights N_h/n_h, documented replacement order."
+Construct,Is it the version or SMT instability?,"Every break re-run with 3 seeds at 2x time limit; FLAKY and BASELINE_UNSTABLE reported separately, not counted."
+Construct,Hardware-dependent timeouts,Timeouts are a separate label; confirmation uses 2x limits; hardware reported.
+Construct,Baseline choice,"CI pin where present, else date rule; results reported by baseline source as a sensitivity analysis."
+Construct,Dafny 4 syntax migration,3.x->4.x files failing only on syntax are re-run with the documented compatibility flags; MIGRATION_ONLY is not counted as a broken proof.
